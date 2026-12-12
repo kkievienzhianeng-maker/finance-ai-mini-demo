@@ -1,7 +1,7 @@
 {
   "all_pass": true,
   "scenario_count": 81,
-  "annual_rows_independently_checked": 567,
+  "annual_rows_independently_checked": 513,
   "errors": [],
   "error_count": 0,
   "method": "Independent Decimal cash-flow ledger and cross-multiplied inequalities. Artifact/script hashes verify local integrity only."

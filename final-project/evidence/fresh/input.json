@@ -20,24 +20,24 @@
     "rating": null,
     "existing_debt": [
       {
-        "id": "loan_2027",
-        "principal": 80,
-        "coupon": 0.06,
-        "maturity_year": 1,
-        "rate_type": "floating"
-      },
-      {
-        "id": "loan_2030",
-        "principal": 100,
-        "coupon": 0.05,
-        "maturity_year": 4,
+        "id": "bridge_2028",
+        "principal": 55,
+        "coupon": 0.0575,
+        "maturity_year": 2,
         "rate_type": "fixed"
       },
       {
-        "id": "loan_2033",
-        "principal": 100,
-        "coupon": 0.045,
-        "maturity_year": 7,
+        "id": "facility_2029",
+        "principal": 65,
+        "coupon": 0.058,
+        "maturity_year": 3,
+        "rate_type": "floating"
+      },
+      {
+        "id": "note_2032",
+        "principal": 40,
+        "coupon": 0.043,
+        "maturity_year": 6,
         "rate_type": "fixed"
       }
     ]
@@ -47,7 +47,7 @@
     "requested_tenor": 5,
     "funding_need": 50,
     "refinance_ids": [
-      "loan_2027"
+      "bridge_2028"
     ],
     "fee_fraction": 0.01,
     "structure": "senior_unsecured_fixed_bullet",

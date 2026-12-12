@@ -28,7 +28,7 @@ For your own case, replace `--profile harbour` with `--input path/to/confirmed_c
 
 Open `analysis/dashboard.html` and read `analysis/cfo_summary.md`. The summary binds each cash figure to the same amount, term, scenario, coupon and year. `analysis/decision_report.md` and `peer_audit.json` show source selection. `execution.json` records command exit codes. Both `analysis/verification.json` and `analysis/summary_verification.json` must show `all_pass: true` for a checked v2.1 assessment. The first checks calculation results with independent Decimal arithmetic. The second checks generated summary facts and wording against saved artifacts. Free-form chat is outside the summary check.
 
-Harbour Utilities is synthetic. Its requested HKD 180m four-year plan has a worst required cash gap of HKD 53m. The HKD 160m five-year plan ranks first among passing candidates and has a HKD 43m gap under the optional severe grid. The fresh synthetic borrower has a HKD 206.60m worst required cash gap for its proposed HKD 160m five-year plan. None of its tested plans passes. Pricing evidence is insufficient for both example borrowers. See the [execution and evaluation index](evidence/README.md).
+Harbour Utilities is synthetic. Its requested HKD 180m four-year plan has a worst required cash gap of HKD 53m. The HKD 160m five-year plan ranks first among passing candidates and has a HKD 43m gap under the optional severe grid. Synthetic Utility B uses a different debt schedule. Its proposed HKD 160m five-year plan has a worst required cash gap of HKD 119.38m. None of its tested plans passes. Pricing evidence is insufficient for both borrowers. See the [execution and evaluation index](evidence/README.md).
 
 ## Scope and attribution
 
