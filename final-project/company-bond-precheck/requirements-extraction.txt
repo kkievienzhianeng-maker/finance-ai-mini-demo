@@ -1,0 +1,2 @@
+# Optional local PDF candidate extraction only. Review PyMuPDF's applicable license before redistribution.
+PyMuPDF>=1.24

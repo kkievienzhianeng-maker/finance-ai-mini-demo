@@ -1,0 +1,10 @@
+amount,tenor,status,passes_required_assumption_grid,passes_reference_high_end,requested,worst_required_cash_gap,worst_cash_gap,historical_yield_reference,estimated_lifetime_coupon_at_grid_max,issue_fee
+140,3,fails_required_stress,False,,False,158.10000000000008,206.39999999999998,,27.299999999999997,1.4000000000000001
+140,5,fails_required_stress,False,,False,179.10000000000005,230.2,,45.5,1.4000000000000001
+140,7,fails_required_stress,False,,False,200.10000000000002,254.0,,63.699999999999996,1.4000000000000001
+160,3,fails_required_stress,False,,False,182.60000000000008,231.49999999999997,,31.200000000000003,1.6
+160,5,fails_required_stress,False,,True,206.60000000000005,258.7,,52.0,1.6
+160,7,fails_required_stress,False,,False,230.60000000000005,285.9,,72.8,1.6
+180,3,fails_required_stress,False,,False,207.10000000000008,256.6,,35.1,1.8
+180,5,fails_required_stress,False,,False,234.10000000000005,287.2,,58.50000000000001,1.8
+180,7,fails_required_stress,False,,False,261.1,317.8,,81.9,1.8

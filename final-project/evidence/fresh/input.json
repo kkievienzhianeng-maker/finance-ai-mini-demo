@@ -1,0 +1,112 @@
+{
+  "case_id": "synthetic_utility_issuance_B",
+  "data_type": "synthetic_teaching_borrower",
+  "as_of": "2026-12-11",
+  "currency": "HKD",
+  "unit": "million",
+  "sector": "utilities",
+  "country": "HK",
+  "confirmations": {
+    "definitions_confirmed": true,
+    "cashflows_confirmed": true,
+    "single_currency_confirmed": true,
+    "all_net_new_money_spent": true
+  },
+  "company": {
+    "name": "Synthetic Utility B",
+    "ebitda": 80,
+    "cfads": 42,
+    "cash": 20,
+    "rating": null,
+    "existing_debt": [
+      {
+        "id": "loan_2027",
+        "principal": 80,
+        "coupon": 0.06,
+        "maturity_year": 1,
+        "rate_type": "floating"
+      },
+      {
+        "id": "loan_2030",
+        "principal": 100,
+        "coupon": 0.05,
+        "maturity_year": 4,
+        "rate_type": "fixed"
+      },
+      {
+        "id": "loan_2033",
+        "principal": 100,
+        "coupon": 0.045,
+        "maturity_year": 7,
+        "rate_type": "fixed"
+      }
+    ]
+  },
+  "plan": {
+    "requested_amount": 160,
+    "requested_tenor": 5,
+    "funding_need": 50,
+    "refinance_ids": [
+      "loan_2027"
+    ],
+    "fee_fraction": 0.01,
+    "structure": "senior_unsecured_fixed_bullet",
+    "guarantee": "none",
+    "candidate_amounts": [
+      140,
+      160,
+      180
+    ],
+    "candidate_tenors": [
+      3,
+      5,
+      7
+    ],
+    "rate_assumptions": [
+      0.035,
+      0.05,
+      0.065
+    ]
+  },
+  "limits": {
+    "max_net_leverage": 4,
+    "min_interest_cover": 3,
+    "minimum_cash": 5
+  },
+  "peer_policy": {
+    "max_observation_age_days": 30,
+    "max_rating_age_days": 365,
+    "min_independent_groups": 2,
+    "tenor_tolerance_years": 1
+  },
+  "stress_scenarios": [
+    {
+      "id": "base",
+      "ebitda_decline": 0,
+      "cfads_decline": 0,
+      "rate_shock_bps": 0,
+      "required": true
+    },
+    {
+      "id": "moderate",
+      "ebitda_decline": 0.15,
+      "cfads_decline": 0.15,
+      "rate_shock_bps": 100,
+      "required": true
+    },
+    {
+      "id": "severe",
+      "ebitda_decline": 0.3,
+      "cfads_decline": 0.3,
+      "rate_shock_bps": 200,
+      "required": false
+    }
+  ],
+  "assumption_notes": [
+    "All borrower financials and planning rates are synthetic assumptions, not taken from the peer disclosures.",
+    "Fixed annual EBITDA and CFADS paths for a transparent first model. Growth, seasonal and intrayear timing effects are not implied.",
+    "The rate shock applies before the new fixed coupon is locked; existing fixed coupons do not reprice.",
+    "Requested funding is an expansion use plus immediate whole-facility refinancing; no prepayment premium is assumed.",
+    "A missing borrower rating blocks a market-based financing recommendation; it does not block internal scenario arithmetic."
+  ]
+}

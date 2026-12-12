@@ -1,0 +1,50 @@
+{
+  "case_id": null,
+  "data_type": "user_supplied_company",
+  "as_of": null,
+  "currency": null,
+  "unit": "million",
+  "sector": null,
+  "country": null,
+  "confirmations": {
+    "definitions_confirmed": false,
+    "cashflows_confirmed": false,
+    "single_currency_confirmed": false,
+    "all_net_new_money_spent": false
+  },
+  "company": {
+    "name": null,
+    "ebitda": null,
+    "cfads": null,
+    "cash": null,
+    "rating": null,
+    "existing_debt": []
+  },
+  "plan": {
+    "requested_amount": null,
+    "requested_tenor": null,
+    "funding_need": null,
+    "refinance_ids": [],
+    "fee_fraction": null,
+    "structure": "senior_unsecured_fixed_bullet",
+    "guarantee": "none",
+    "candidate_amounts": [],
+    "candidate_tenors": [],
+    "rate_assumptions": []
+  },
+  "limits": {
+    "max_net_leverage": null,
+    "min_interest_cover": null,
+    "minimum_cash": null
+  },
+  "peer_policy": {
+    "max_observation_age_days": 30,
+    "max_rating_age_days": 365,
+    "min_independent_groups": 2,
+    "tenor_tolerance_years": 1
+  },
+  "stress_scenarios": [],
+  "assumption_notes": [
+    "Incomplete intake schema. Do not execute until required data and assumptions are confirmed."
+  ]
+}

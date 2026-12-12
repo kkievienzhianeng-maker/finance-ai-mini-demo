@@ -1,0 +1,6 @@
+{
+  "all_pass": true,
+  "errors": [],
+  "scope": "Generated cfo_summary.json and cfo_summary.md consistency; not free-form chat validation",
+  "method": "Independent Decimal core audit, JSON-to-CSV context comparison, source hashes and exact Markdown rendering"
+}

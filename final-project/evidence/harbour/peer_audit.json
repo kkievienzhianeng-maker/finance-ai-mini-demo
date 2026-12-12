@@ -1,0 +1,1022 @@
+[
+  {
+    "tenor": 3,
+    "eligible": [],
+    "independent_groups": 0,
+    "status": "insufficient_evidence",
+    "range": null,
+    "basis": "Equal group-weighted means; min/max across groups, not a confidence interval or executable quote.",
+    "audit": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "group_id": "TOWNGAS",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ],
+    "historical_terms_context": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "HKD",
+        "amount_million": 2000,
+        "coupon": 0.033,
+        "maturity": "2031-01-11",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.01875,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.0225,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "currency": "USD",
+        "amount_million": 200,
+        "coupon": 0.04,
+        "maturity": "2027-04-26",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tenor": 4,
+    "eligible": [],
+    "independent_groups": 0,
+    "status": "insufficient_evidence",
+    "range": null,
+    "basis": "Equal group-weighted means; min/max across groups, not a confidence interval or executable quote.",
+    "audit": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "group_id": "TOWNGAS",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ],
+    "historical_terms_context": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "HKD",
+        "amount_million": 2000,
+        "coupon": 0.033,
+        "maturity": "2031-01-11",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.01875,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.0225,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "currency": "USD",
+        "amount_million": 200,
+        "coupon": 0.04,
+        "maturity": "2027-04-26",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tenor": 5,
+    "eligible": [],
+    "independent_groups": 0,
+    "status": "insufficient_evidence",
+    "range": null,
+    "basis": "Equal group-weighted means; min/max across groups, not a confidence interval or executable quote.",
+    "audit": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "group_id": "TOWNGAS",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ],
+    "historical_terms_context": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "HKD",
+        "amount_million": 2000,
+        "coupon": 0.033,
+        "maturity": "2031-01-11",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.01875,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.0225,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "currency": "USD",
+        "amount_million": 200,
+        "coupon": 0.04,
+        "maturity": "2027-04-26",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tenor": 7,
+    "eligible": [],
+    "independent_groups": 0,
+    "status": "insufficient_evidence",
+    "range": null,
+    "basis": "Equal group-weighted means; min/max across groups, not a confidence interval or executable quote.",
+    "audit": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "group_id": "HK_ELECTRIC",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "ordinary_call_or_unconfirmed_option",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "group_id": "TOWNGAS",
+        "eligible": false,
+        "reasons": [
+          "borrower_rating_missing_unconfirmed_or_stale",
+          "currency_mismatch",
+          "no_yield_or_indicative_coupon_observation",
+          "step_up_or_unconfirmed_coupon",
+          "structure_or_guarantee_mismatch"
+        ],
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ],
+    "historical_terms_context": [
+      {
+        "bond_id": "HKE_HKD_2031",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "HKD",
+        "amount_million": 2000,
+        "coupon": 0.033,
+        "maturity": "2031-01-11",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              285,
+              286,
+              287
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_1875_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.01875,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "HKE_USD_2250_2030",
+        "issuer": "The Hongkong Electric Company, Limited",
+        "currency": "USD",
+        "amount_million": 500,
+        "coupon": 0.0225,
+        "maturity": "2030",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "hke_2026",
+            "pdf_pages": [
+              99
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      },
+      {
+        "bond_id": "TCCL_USD_SLB_2027",
+        "issuer": "Towngas Smart Energy Company Limited",
+        "currency": "USD",
+        "amount_million": 200,
+        "coupon": 0.04,
+        "maturity": "2027-04-26",
+        "historical_only": true,
+        "evidence": [
+          {
+            "source_id": "Towngas_2022",
+            "pdf_pages": [
+              149,
+              150,
+              151,
+              153
+            ],
+            "fields_supported": [
+              "issuing_entity",
+              "amount_million",
+              "currency",
+              "coupon",
+              "maturity",
+              "special_terms"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        ]
+      }
+    ]
+  }
+]

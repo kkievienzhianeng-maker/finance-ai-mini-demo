@@ -1,0 +1,900 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-11",
+  "sources": [
+    {
+      "id": "hke_2026",
+      "title": "HK Electric 2026 offering circular and pricing supplement",
+      "published_on": "2026-01-13",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0113/2026011300137.pdf",
+      "sha256": "26dcafa7c9b4b62362b28a29d94b9317c842db268eb165c2bf4748ee17957d97",
+      "retrieved_on": "2026-12-11",
+      "document_language": "English or bilingual; catalog is English",
+      "redistribution": "Link and factual metadata only; source PDFs are not included in the submission.",
+      "source_platform": "HKEX",
+      "source_type": "pdf"
+    },
+    {
+      "id": "clp_2025",
+      "title": "CLP Holdings Interim Report 2025",
+      "published_on": "2025-08-08",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0808/2025080800361.pdf",
+      "sha256": "1135b91e54675de3c62948895dbd454973317a196f8d3a08ffc660b37406e835",
+      "retrieved_on": "2026-12-11",
+      "document_language": "English or bilingual; catalog is English",
+      "redistribution": "Link and factual metadata only; source PDFs are not included in the submission.",
+      "source_platform": "HKEX",
+      "source_type": "pdf"
+    },
+    {
+      "id": "Towngas_2022",
+      "title": "Towngas Smart Energy sustainability-linked note terms",
+      "published_on": "2022-04-27",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0427/2022042700273.pdf",
+      "sha256": "89b930ccbd7b2a3bd07ebe1a22665d20cc37a01d253ffbe48ab8e801df0e24aa",
+      "retrieved_on": "2026-12-11",
+      "document_language": "English or bilingual; catalog is English",
+      "redistribution": "Link and factual metadata only; source PDFs are not included in the submission.",
+      "source_platform": "HKEX",
+      "source_type": "pdf"
+    },
+    {
+      "id": "Towngas_2025",
+      "title": "Towngas Smart Energy Interim Report 2025",
+      "published_on": "2025-09-16",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0916/2025091600762.pdf",
+      "sha256": "cc021274bca1785fbd510f8ec33eed23732f9b4bebe0a6385c7cf2166d9cd625",
+      "retrieved_on": "2026-12-11",
+      "document_language": "English or bilingual; catalog is English",
+      "redistribution": "Link and factual metadata only; source PDFs are not included in the submission.",
+      "source_platform": "HKEX",
+      "source_type": "pdf"
+    },
+    {
+      "id": "hke_2025",
+      "title": "HK Electric Investments Interim Report 2025",
+      "published_on": "2025-08-26",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0826/2025082600381.pdf",
+      "sha256": "3bf6836a047ed5b9649204d8632094c7ed45d83fa1ce4c1bcc488bde554ce486",
+      "retrieved_on": "2026-12-11",
+      "document_language": "English or bilingual; catalog is English",
+      "redistribution": "Link and factual metadata only; source PDFs are not included in the submission.",
+      "source_platform": "HKEX",
+      "source_type": "pdf"
+    },
+    {
+      "id": "clp_2026",
+      "title": "CLP Holdings Interim Report 2026",
+      "published_on": "2026-08-12",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081200350.pdf",
+      "sha256": "a98aa513b08df0ad03f1ef670dfee66ec7d01043d9aff978cd9a58aa8c59977a",
+      "retrieved_on": "2026-12-11",
+      "document_language": "English",
+      "redistribution": "Source link and factual metadata only.",
+      "source_platform": "HKEX",
+      "source_type": "pdf"
+    },
+    {
+      "id": "duke_sec_facts",
+      "title": "SEC EDGAR Company Facts: Duke Energy Corporation, CIK 1326160",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326160.json",
+      "published_on": "2026-12-11",
+      "source_type": "sec_companyfacts_json",
+      "source_platform": "SEC",
+      "retrieved_on": "2026-12-11",
+      "date_basis": "API snapshot capture date; individual facts retain original filing dates and accessions",
+      "sha256": "d4ba5f503c8ca958712e56729c5ef5620fe84e189f6bd3eec97d16e1659c28b5",
+      "document_language": "English",
+      "redistribution": "Compact factual observations and acquisition instructions; full API response kept outside the source package."
+    }
+  ],
+  "issuers": [
+    {
+      "id": "clp_power",
+      "name": "CLP Power Hong Kong Limited",
+      "sector": "utilities",
+      "country": "HK",
+      "group_id": "CLP",
+      "data_type": "public_disclosure",
+      "ratings": [
+        {
+          "agency": "S&P",
+          "grade": "A+",
+          "scale": "global",
+          "subject": "CLP Power Hong Kong Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-05",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "month"
+        },
+        {
+          "agency": "Moody's",
+          "grade": "A1",
+          "scale": "global",
+          "subject": "CLP Power Hong Kong Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-08-08",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "day_or_reporting_date"
+        },
+        {
+          "agency": "S&P",
+          "grade": "A+",
+          "scale": "global",
+          "subject": "CLP Power Hong Kong Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2026-05",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2026",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "month"
+        }
+      ],
+      "financial_observations": [],
+      "evidence": [
+        {
+          "source_id": "clp_2025",
+          "pdf_pages": [
+            15
+          ],
+          "fields_supported": [
+            "entity",
+            "ratings_or_financial_context"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "capco",
+      "name": "Castle Peak Power Company Limited",
+      "sector": "utilities",
+      "country": "HK",
+      "group_id": "CLP",
+      "data_type": "public_disclosure",
+      "ratings": [
+        {
+          "agency": "S&P",
+          "grade": "AA-",
+          "scale": "global",
+          "subject": "Castle Peak Power Company Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-05",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "month"
+        },
+        {
+          "agency": "Moody's",
+          "grade": "A1",
+          "scale": "global",
+          "subject": "Castle Peak Power Company Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-08-08",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "day_or_reporting_date"
+        },
+        {
+          "agency": "S&P",
+          "grade": "AA-",
+          "scale": "global",
+          "subject": "Castle Peak Power Company Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2026-05",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2026",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "month"
+        }
+      ],
+      "financial_observations": [],
+      "evidence": [
+        {
+          "source_id": "clp_2025",
+          "pdf_pages": [
+            15
+          ],
+          "fields_supported": [
+            "entity",
+            "ratings_or_financial_context"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "clp_holdings",
+      "name": "CLP Holdings Limited",
+      "sector": "utilities",
+      "country": "HK",
+      "group_id": "CLP",
+      "data_type": "public_disclosure",
+      "ratings": [
+        {
+          "agency": "S&P",
+          "grade": "A",
+          "scale": "global",
+          "subject": "CLP Holdings Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-05",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "month"
+        },
+        {
+          "agency": "S&P",
+          "grade": "A",
+          "scale": "global",
+          "subject": "CLP Holdings Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2026-05",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "clp_2026",
+            "pdf_pages": [
+              15
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "month"
+        }
+      ],
+      "financial_observations": [
+        {
+          "metric": "consolidated_EBITDAF_excluding_items_affecting_comparability",
+          "value": 12404,
+          "currency": "HKD",
+          "unit": "million",
+          "period": "2025-01-01/2025-06-30",
+          "entity": "CLP Holdings consolidated group",
+          "definition": "Includes share of results of joint ventures and associates; not covenant EBITDA.",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              8
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value",
+              "period"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        },
+        {
+          "metric": "FFO_interest_cover",
+          "value": 8,
+          "unit": "times",
+          "period": "2025-01-01/2025-06-30",
+          "entity": "CLP Holdings consolidated group",
+          "definition": "Cash inflow from operations / (interest charges + capitalised interest). Not EBITDA interest cover.",
+          "evidence": {
+            "source_id": "clp_2025",
+            "pdf_pages": [
+              3
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value",
+              "definition"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        },
+        {
+          "metric": "consolidated_EBITDAF_excluding_items_affecting_comparability",
+          "value": 13575,
+          "currency": "HKD",
+          "unit": "million",
+          "period": "2026-01-01/2026-06-30",
+          "entity": "CLP Holdings consolidated group",
+          "definition": "Includes share of results of joint ventures and associates; not covenant EBITDA.",
+          "evidence": {
+            "source_id": "clp_2026",
+            "pdf_pages": [
+              8
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value",
+              "period"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "clp_2025",
+          "pdf_pages": [
+            3,
+            8,
+            15
+          ],
+          "fields_supported": [
+            "entity",
+            "ratings_or_financial_context"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "hk_electric",
+      "name": "The Hongkong Electric Company, Limited",
+      "sector": "utilities",
+      "country": "HK",
+      "group_id": "HK_ELECTRIC",
+      "data_type": "public_disclosure",
+      "ratings": [
+        {
+          "agency": "S&P",
+          "grade": "A-",
+          "scale": "global",
+          "subject": "The Hongkong Electric Company, Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-03-30",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "hke_2025",
+            "pdf_pages": [
+              13
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "day_or_reporting_date"
+        }
+      ],
+      "financial_observations": [
+        {
+          "metric": "reported_EBITDA",
+          "value": 3979,
+          "currency": "HKD",
+          "unit": "million",
+          "period": "2025-01-01/2025-06-30",
+          "entity": "HK Electric Investments consolidated group, not the finance SPV",
+          "definition": "Issuer-reported HKEI EBITDA. Do not transfer this group figure to another legal borrower.",
+          "evidence": {
+            "source_id": "hke_2025",
+            "pdf_pages": [
+              6
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value",
+              "entity"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        },
+        {
+          "metric": "net_debt",
+          "value": 51341,
+          "currency": "HKD",
+          "unit": "million",
+          "period": "2025-06-30",
+          "entity": "HK Electric Investments Trust Group",
+          "definition": "Reported net debt; not divided by half-year EBITDA.",
+          "evidence": {
+            "source_id": "hke_2025",
+            "pdf_pages": [
+              13
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value",
+              "entity"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "hke_2025",
+          "pdf_pages": [
+            6,
+            13
+          ],
+          "fields_supported": [
+            "entity",
+            "ratings_or_financial_context"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "towngas_smart",
+      "name": "Towngas Smart Energy Company Limited",
+      "sector": "utilities",
+      "country": "HK",
+      "group_id": "TOWNGAS",
+      "data_type": "public_disclosure",
+      "ratings": [
+        {
+          "agency": "S&P",
+          "grade": "BBB+",
+          "scale": "global",
+          "subject": "Towngas Smart Energy Company Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-06-30",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "Towngas_2025",
+            "pdf_pages": [
+              12
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "day_or_reporting_date"
+        },
+        {
+          "agency": "Moody's",
+          "grade": "Baa1",
+          "scale": "global",
+          "subject": "Towngas Smart Energy Company Limited",
+          "subject_type": "issuer_or_guarantor",
+          "as_of": "2025-06-30",
+          "status": "issuer_reported",
+          "evidence": {
+            "source_id": "Towngas_2025",
+            "pdf_pages": [
+              12
+            ],
+            "fields_supported": [
+              "rating_subject",
+              "rating_agency",
+              "rating_grade"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          },
+          "date_precision": "day_or_reporting_date"
+        }
+      ],
+      "financial_observations": [
+        {
+          "metric": "reported_borrowings",
+          "value": 16230,
+          "currency": "HKD",
+          "unit": "million",
+          "period": "2025-06-30",
+          "entity": "Towngas Smart Energy consolidated group",
+          "definition": "Reported borrowings; see separate related-party amounts in source.",
+          "evidence": {
+            "source_id": "Towngas_2025",
+            "pdf_pages": [
+              11
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        },
+        {
+          "metric": "cash_time_and_restricted_deposits",
+          "value": 3343,
+          "currency": "HKD",
+          "unit": "million",
+          "period": "2025-06-30",
+          "entity": "Towngas Smart Energy consolidated group",
+          "definition": "Includes restricted deposits; NOT unrestricted cash.",
+          "evidence": {
+            "source_id": "Towngas_2025",
+            "pdf_pages": [
+              11
+            ],
+            "fields_supported": [
+              "financial_metric",
+              "value",
+              "definition"
+            ],
+            "review_status": "human_reviewed_during_development",
+            "reviewed_on": "2026-12-11"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "Towngas_2025",
+          "pdf_pages": [
+            11,
+            12
+          ],
+          "fields_supported": [
+            "entity",
+            "ratings_or_financial_context"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ]
+    },
+    {
+      "id": "duke_energy",
+      "name": "Duke Energy Corporation",
+      "sector": "utilities",
+      "country": "US",
+      "group_id": "DUKE_ENERGY",
+      "data_type": "public_disclosure",
+      "ratings": [],
+      "financial_observations": [
+        {
+          "metric": "reported_operating_income",
+          "value": 8626.0,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-01-01/2025-12-31",
+          "entity": "Duke Energy CORP consolidated",
+          "definition": "US GAAP OperatingIncomeLoss. Reported accounting figure; not covenant EBITDA or annual cash interest.",
+          "filed": "2026-02-26",
+          "accession": "0001326160-26-000014",
+          "form": "10-K",
+          "evidence": {
+            "source_id": "duke_sec_facts",
+            "locator": "facts.us-gaap.OperatingIncomeLoss.units.USD; accn=0001326160-26-000014; end=2025-12-31; filed=2026-02-26",
+            "fields_supported": [
+              "metric",
+              "period",
+              "currency",
+              "unit",
+              "filed",
+              "accession",
+              "value"
+            ],
+            "review_status": "reviewed_against_downloaded_SEC_JSON"
+          }
+        },
+        {
+          "metric": "reported_interest_expense",
+          "value": 3634.0,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-01-01/2025-12-31",
+          "entity": "Duke Energy CORP consolidated",
+          "definition": "US GAAP InterestExpense. Reported accounting figure; not covenant EBITDA or annual cash interest.",
+          "filed": "2026-02-26",
+          "accession": "0001326160-26-000014",
+          "form": "10-K",
+          "evidence": {
+            "source_id": "duke_sec_facts",
+            "locator": "facts.us-gaap.InterestExpense.units.USD; accn=0001326160-26-000014; end=2025-12-31; filed=2026-02-26",
+            "fields_supported": [
+              "metric",
+              "period",
+              "currency",
+              "unit",
+              "filed",
+              "accession",
+              "value"
+            ],
+            "review_status": "reviewed_against_downloaded_SEC_JSON"
+          }
+        },
+        {
+          "metric": "reported_cash_and_cash_equivalents",
+          "value": 245.0,
+          "currency": "USD",
+          "unit": "million",
+          "period": "2025-12-31",
+          "entity": "Duke Energy CORP consolidated",
+          "definition": "US GAAP CashAndCashEquivalentsAtCarryingValue. Reported accounting figure; not covenant EBITDA or annual cash interest.",
+          "filed": "2026-02-26",
+          "accession": "0001326160-26-000014",
+          "form": "10-K",
+          "evidence": {
+            "source_id": "duke_sec_facts",
+            "locator": "facts.us-gaap.CashAndCashEquivalentsAtCarryingValue.units.USD; accn=0001326160-26-000014; end=2025-12-31; filed=2026-02-26",
+            "fields_supported": [
+              "metric",
+              "period",
+              "currency",
+              "unit",
+              "filed",
+              "accession",
+              "value"
+            ],
+            "review_status": "reviewed_against_downloaded_SEC_JSON"
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "duke_sec_facts",
+          "locator": "entityName and CIK 1326160; facts.us-gaap; 2025 annual 10-K accession 0001326160-26-000014"
+        }
+      ]
+    }
+  ],
+  "bonds": [
+    {
+      "id": "HKE_HKD_2031",
+      "issuer_id": "hk_electric",
+      "issuing_entity": "Hongkong Electric Finance Limited",
+      "amount_million": 2000,
+      "amount_basis": "disclosed nominal issue or series amount",
+      "currency": "HKD",
+      "coupon": 0.033,
+      "maturity": "2031-01-11",
+      "data_type": "public_disclosure",
+      "structure": "senior_unsecured_fixed_bullet",
+      "guarantee": "parent",
+      "ordinary_call": true,
+      "coupon_step_up": false,
+      "market_observation": null,
+      "evidence": [
+        {
+          "source_id": "hke_2026",
+          "pdf_pages": [
+            285,
+            286,
+            287
+          ],
+          "fields_supported": [
+            "issuing_entity",
+            "amount_million",
+            "currency",
+            "coupon",
+            "maturity",
+            "special_terms"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ],
+      "issue_date": "2026-01-12",
+      "issue_price_percent": 100,
+      "option_notes": "Issuer par call from 11 July 2030; actual maturity is the interest payment date on or nearest 11 January 2031."
+    },
+    {
+      "id": "HKE_USD_1875_2030",
+      "issuer_id": "hk_electric",
+      "issuing_entity": "Hongkong Electric Finance Limited",
+      "amount_million": 500,
+      "amount_basis": "disclosed nominal issue or series amount",
+      "currency": "USD",
+      "coupon": 0.01875,
+      "maturity": "2030",
+      "data_type": "public_disclosure",
+      "structure": "unconfirmed",
+      "guarantee": "parent",
+      "ordinary_call": null,
+      "coupon_step_up": null,
+      "market_observation": null,
+      "evidence": [
+        {
+          "source_id": "hke_2026",
+          "pdf_pages": [
+            99
+          ],
+          "fields_supported": [
+            "issuing_entity",
+            "amount_million",
+            "currency",
+            "coupon",
+            "maturity",
+            "special_terms"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ],
+      "option_notes": "Outstanding series listed in the 29 May 2025 offering circular; exact dates/options not verified."
+    },
+    {
+      "id": "HKE_USD_2250_2030",
+      "issuer_id": "hk_electric",
+      "issuing_entity": "Hongkong Electric Finance Limited",
+      "amount_million": 500,
+      "amount_basis": "disclosed nominal issue or series amount",
+      "currency": "USD",
+      "coupon": 0.0225,
+      "maturity": "2030",
+      "data_type": "public_disclosure",
+      "structure": "unconfirmed",
+      "guarantee": "parent",
+      "ordinary_call": null,
+      "coupon_step_up": null,
+      "market_observation": null,
+      "evidence": [
+        {
+          "source_id": "hke_2026",
+          "pdf_pages": [
+            99
+          ],
+          "fields_supported": [
+            "issuing_entity",
+            "amount_million",
+            "currency",
+            "coupon",
+            "maturity",
+            "special_terms"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ],
+      "option_notes": "Outstanding series context only; not current price/yield evidence."
+    },
+    {
+      "id": "TCCL_USD_SLB_2027",
+      "issuer_id": "towngas_smart",
+      "issuing_entity": "TCCL (Finance) Limited",
+      "amount_million": 200,
+      "amount_basis": "disclosed nominal issue or series amount",
+      "currency": "USD",
+      "coupon": 0.04,
+      "maturity": "2027-04-26",
+      "data_type": "public_disclosure",
+      "structure": "unconfirmed",
+      "guarantee": "parent",
+      "ordinary_call": false,
+      "coupon_step_up": true,
+      "market_observation": null,
+      "evidence": [
+        {
+          "source_id": "Towngas_2022",
+          "pdf_pages": [
+            149,
+            150,
+            151,
+            153
+          ],
+          "fields_supported": [
+            "issuing_entity",
+            "amount_million",
+            "currency",
+            "coupon",
+            "maturity",
+            "special_terms"
+          ],
+          "review_status": "human_reviewed_during_development",
+          "reviewed_on": "2026-12-11"
+        }
+      ],
+      "issue_date": "2022-04-26",
+      "issue_price_percent": 99.57,
+      "option_notes": "Base coupon only: sustainability-linked adjustment possible. Expected issue ratings BBB+/Baa1 are not a current rating.",
+      "expected_issue_ratings": [
+        {
+          "agency": "S&P",
+          "grade": "BBB+",
+          "scale": "global",
+          "status": "expected_at_issue"
+        },
+        {
+          "agency": "Moody's",
+          "grade": "Baa1",
+          "scale": "global",
+          "status": "expected_at_issue"
+        }
+      ]
+    }
+  ],
+  "coverage_notice": "SEC and HKEX only. Six entity profiles, four economic groups and four historical HKEX bond records. Three records supported only by issuer websites were removed. SEC accounting facts are separate from HKEX metrics; currencies, periods and definitions differ.",
+  "rating_notice": "Historical issuer-reported ratings, not a refreshed agency feed. National-scale ratings are not mapped to global grades.",
+  "source_policy": {
+    "allowed_platforms": [
+      "SEC",
+      "HKEX"
+    ],
+    "issuer_websites_allowed": false,
+    "cross_country_pricing_pooling": false
+  }
+}
