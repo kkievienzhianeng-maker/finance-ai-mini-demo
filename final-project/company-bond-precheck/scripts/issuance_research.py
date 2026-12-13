@@ -34,7 +34,7 @@ def year(value, name):
 
 
 def validate(config):
-    for key in ('case_id', 'currency', 'sector', 'country'):
+    for key in ('case_id', 'currency', 'sector', 'country', 'data_type'):
         if not isinstance(config.get(key), str) or not config[key].strip():
             raise ValueError(f'{key}: required nonempty string')
     date.fromisoformat(config['as_of'])
@@ -44,6 +44,8 @@ def validate(config):
         if config.get('confirmations', {}).get(key) is not True:
             raise ValueError(f'{key}: human confirmation required')
     company, plan, limits = config['company'], config['plan'], config['limits']
+    if not isinstance(company.get('name'), str) or not company['name'].strip():
+        raise ValueError('A borrower name is required')
     for key in ('ebitda', 'cfads'):
         number(company[key], key, 1e-12)
     number(company['cash'], 'cash')
@@ -65,6 +67,8 @@ def validate(config):
     if not isinstance(debts, list) or len({d['id'] for d in debts}) != len(debts):
         raise ValueError('Existing debt IDs must be unique')
     for d in debts:
+        if not isinstance(d['id'], str) or not d['id'].strip():
+            raise ValueError('Each facility needs a nonempty text ID')
         number(d['principal'], 'principal', 1e-12)
         number(d['coupon'], 'coupon', 0, 1)
         year(d['maturity_year'], 'maturity_year')
@@ -85,6 +89,8 @@ def validate(config):
         year(t, 'tenor')
     for r in plan['rate_assumptions']:
         number(r, 'rate_assumption', 0, 1)
+    number(plan['requested_amount'], 'requested_amount', 1e-12)
+    year(plan['requested_tenor'], 'requested_tenor')
     if plan['requested_amount'] not in plan['candidate_amounts'] or plan['requested_tenor'] not in plan['candidate_tenors']:
         raise ValueError('Requested plan must be present in the candidate grid')
     scenarios = config['stress_scenarios']
@@ -93,11 +99,15 @@ def validate(config):
     if not any(s['ebitda_decline'] == 0 and s['cfads_decline'] == 0 and s['rate_shock_bps'] == 0 for s in scenarios):
         raise ValueError('Include an explicit unshocked baseline scenario')
     for s in scenarios:
+        if not isinstance(s['id'], str) or not s['id'].strip():
+            raise ValueError('Each scenario needs a nonempty text ID')
         number(s['ebitda_decline'], 'ebitda_decline', 0, 0.999999)
         number(s['cfads_decline'], 'cfads_decline', 0, 1)
         number(s['rate_shock_bps'], 'rate_shock_bps', 0, 10000)
         if not isinstance(s['required'], bool):
             raise ValueError('Scenario required flag must be boolean')
+    if not any(s['required'] for s in scenarios):
+        raise ValueError('At least one scenario must be required for the financing screen')
     p = config['peer_policy']
     for key in ('max_observation_age_days', 'max_rating_age_days', 'min_independent_groups'):
         if isinstance(p[key], bool) or not isinstance(p[key], int) or p[key] < 1:
@@ -118,11 +128,11 @@ def simulate(config, amount, tenor, rate, stress):
     new_money = amount * (1 - plan['fee_fraction']) - retired
     funding_pass = new_money + TOL >= plan['funding_need']
     debts = remaining_debt(config)
-    debts.append({'id': 'proposed_bond', 'principal': amount, 'coupon': rate,
-                  'maturity_year': tenor, 'rate_type': 'fixed'})
     # A rate shock is a PRE-ISSUANCE pricing shock; it also reprices floating debt.
-    # After issue the new bond coupon is fixed for every simulated year.
+    # Set the new coupon here. A borrower's facility ID never determines its rate.
     shock = stress['rate_shock_bps'] / 10000
+    debts.append({'principal': amount, 'coupon': rate + shock,
+                  'maturity_year': tenor, 'rate_type': 'fixed'})
     cash = company['cash']
     ebitda = company['ebitda'] * (1 - stress['ebitda_decline'])
     cfads = company['cfads'] * (1 - stress['cfads_decline'])
@@ -131,7 +141,7 @@ def simulate(config, amount, tenor, rate, stress):
     for t in range(1, horizon + 1):
         outstanding = [d for d in debts if d['maturity_year'] >= t]
         gross = sum(d['principal'] for d in outstanding)
-        interest = sum(d['principal'] * (d['coupon'] + (shock if d['rate_type'] == 'floating' or d['id'] == 'proposed_bond' else 0)) for d in outstanding)
+        interest = sum(d['principal'] * (d['coupon'] + (shock if d['rate_type'] == 'floating' else 0)) for d in outstanding)
         principal = sum(d['principal'] for d in outstanding if d['maturity_year'] == t)
         leverage = max(gross - max(cash, 0), 0) / ebitda
         cover = ebitda / interest if interest else None
@@ -155,7 +165,8 @@ def simulate(config, amount, tenor, rate, stress):
             'maximum_net_leverage': max(r['net_leverage'] for r in rows),
             'minimum_interest_cover': min(valid_covers) if valid_covers else None,
             'first_failure_year': next((r['year'] for r in rows if not r['all_pass']), None),
-            'peak_unfunded_cash_gap': max(r['external_cash_needed'] for r in rows),
+            'peak_unfunded_cash_gap': max(limits['minimum_cash'] - company['cash'],
+                                          max(r['external_cash_needed'] for r in rows)),
             'annual_rows': rows}
 
 
@@ -263,7 +274,12 @@ def run_analysis(config, catalog):
         if comp['range']:
             reference_tests = [simulate(config, b, t, comp['range'][1], s) for s in config['stress_scenarios'] if s['required']]
         ref_pass = bool(reference_tests) and all(x['all_pass'] for x in reference_tests)
-        status = 'fails_required_stress' if not tested_pass else ('conditional_candidate' if ref_pass else 'pricing_evidence_pending')
+        if not tested_pass:
+            status = 'fails_required_stress'
+        elif not reference_tests:
+            status = 'pricing_evidence_pending'
+        else:
+            status = 'conditional_candidate' if ref_pass else 'fails_reference_high_end'
         decisions.append({'amount': b, 'tenor': t, 'status': status,
                           'passes_required_assumption_grid': tested_pass,
                           'passes_reference_high_end': ref_pass if reference_tests else None,
@@ -273,7 +289,7 @@ def run_analysis(config, catalog):
                           'historical_yield_reference': comp['range'],
                           'estimated_lifetime_coupon_at_grid_max': b * max(config['plan']['rate_assumptions']) * t,
                           'issue_fee': b * config['plan']['fee_fraction']})
-    passing = [d for d in decisions if d['passes_required_assumption_grid']]
+    passing = [d for d in decisions if d['passes_required_assumption_grid'] and d['passes_reference_high_end'] is not False]
     # Rank explicit feasible candidates only. No unconstrained zero-issuance optimum.
     passing.sort(key=lambda d: (d['status'] != 'conditional_candidate', d['amount'],
                                d['estimated_lifetime_coupon_at_grid_max'] + d['issue_fee'], d['tenor']))
@@ -284,7 +300,7 @@ def run_analysis(config, catalog):
             'pricing_status': 'indicative_reference_only' if any(c['range'] for c in comparisons) else 'insufficient_evidence',
             'peer_comparisons': comparisons, 'peer_profiles': catalog['issuers'], 'scenario_runs': runs, 'decisions': decisions,
             'preferred_screening_candidate': passing[0] if passing else None,
-            'ranking_rule': 'Meet funding need and all required stresses at every tested rate; prefer candidates with sufficient reference evidence, then smallest amount, then lowest undiscounted lifetime coupon plus fee. Not an optimal capital structure.',
+            'ranking_rule': 'Meet funding need and required stresses at all planning rates and the reference high end when available. Prefer supported candidates, then smaller issues and lower undiscounted lifetime coupon plus fee. This is a screening rule.',
             'scope': 'Issuer decision support. No automatic credit rating, underwriting commitment, live quote, default probability, or legal covenant opinion. Annual timing only; no automatic refinancing or intrayear liquidity claim.'}
 
 
@@ -311,9 +327,10 @@ def make_report(config, result, catalog):
              '## Decision', '',
              f"Requested issue: {requested['amount']:g} for {requested['tenor']} years. Status: **{requested['status']}**.",
              f"Pricing evidence status: **{result['pricing_status']}**.",
-             f"Preferred conditional screening candidate: {preferred['amount']:g} for {preferred['tenor']} years; {preferred['status']}." if preferred else 'No tested candidate meets the required funding and stress conditions.',
+             f"Preferred conditional screening candidate: {preferred['amount']:g} for {preferred['tenor']} years; {preferred['status']}." if preferred else 'No tested candidate meets all applicable funding, stress and reference-rate checks.',
              'A screening candidate is conditional on the stated financial inputs and scenarios, not a recommendation to execute an issue.', '',
              'Required stresses determine the screen. Optional severe stresses are still reported and can show substantial cash shortfalls even for a conditionally passing plan.', '',
+             'Plan gaps include opening cash and all annual closing balances. An available reference rate adds a separate upper-bound test. A failed reference test excludes the plan from ranking even if it passes the planning grid.', '',
              '## Financial assumptions and use of proceeds', '',
              f"Minimum net new funding: {config['plan']['funding_need']:g}; fee: {pct(config['plan']['fee_fraction'])}; full facilities retired: {', '.join(config['plan']['refinance_ids']) or 'none'}.",
              'All net proceeds after fees and specified refinancing are spent immediately. Initial unrestricted cash is unchanged. Existing principal is removed only when its facility is explicitly refinanced.',
@@ -361,7 +378,7 @@ def make_report(config, result, catalog):
 
 def svg_curve(series, label, cash_floor):
     values = [v for _, ys in series for v in ys]
-    lo, hi = min(values + [0]), max(values + [1])
+    lo, hi = min(values + [0]), max(values + [1, cash_floor])
     span = max(hi - lo, 1)
     colors = ['#007f87', '#2762a3', '#e08c36', '#9a4662']
     pieces = [f'<svg viewBox="0 0 620 245" role="img" aria-label="{html.escape(label)}"><rect width="620" height="245" fill="#f5f8fb"/>']
@@ -384,12 +401,12 @@ def dashboard(config, result):
     curves = svg_curve([(r['scenario'], [config['company']['cash']] + [a['closing_cash'] for a in r['annual_rows']]) for r in selected], 'Requested issue cash balance under stress', config['limits']['minimum_cash'])
     rows = ''.join(f"<tr><td>{d['amount']:g}</td><td>{d['tenor']}</td><td>{html.escape(d['status'])}</td><td>{'n/a' if d['worst_required_cash_gap'] is None else format(d['worst_required_cash_gap'], '.2f')}</td><td>{d['worst_cash_gap']:.2f}</td></tr>" for d in result['decisions'])
     terms = result['peer_comparisons'][0]['historical_terms_context']
-    peer_rows = ''.join(f"<tr><td>{html.escape(b['issuer'])}</td><td>{b['currency']}</td><td>{b['amount_million']:g}</td><td>{'n/a' if b['coupon'] is None else format(100*b['coupon'], '.3f')+'%'}</td><td>{html.escape(str(b['maturity']))}</td></tr>" for b in terms)
+    peer_rows = ''.join(f"<tr><td>{html.escape(b['issuer'])}</td><td>{html.escape(b['currency'])}</td><td>{b['amount_million']:g}</td><td>{'n/a' if b['coupon'] is None else format(100*b['coupon'], '.3f')+'%'}</td><td>{html.escape(str(b['maturity']))}</td></tr>" for b in terms)
     return f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bond issuance research</title>
 <style>body{{font:16px/1.6 system-ui,sans-serif;color:#153345;background:#f1f5f8;margin:0}}main{{max-width:1080px;margin:auto;padding:32px}}section{{background:white;border-radius:12px;padding:24px;margin:22px 0}}h1{{font-size:32px}}h2{{color:#007f87}}table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{padding:10px;text-align:left;border-bottom:1px solid #dbe4ea}}.status{{background:#fff0ce;padding:18px;border-left:5px solid #be8700}}svg{{width:100%;max-height:360px}}a{{color:#006b83}}</style>
-<main><h1>Corporate bond issuance research</h1><p>{html.escape(result['case_id'])} | {result['as_of']} | {result['currency']} million</p>
+<main><h1>Corporate bond issuance research</h1><p>{html.escape(result['case_id'])} | {result['as_of']} | {html.escape(result['currency'])} million</p>
 <p class="status">Pricing status: <strong>{result['pricing_status']}</strong>. Borrower inputs: {html.escape(result['borrower_data_type'])}. Public peer terms are historical evidence, not executable quotes.</p>
-<section><h2>Cash and maturity pressure</h2><p>Requested issue, highest assumed coupon. CFADS, interest and principal are modelled separately. No automatic refinancing.</p>{curves}</section>
+<section><h2>Cash and maturity pressure</h2><p>Requested issue at the highest planning coupon. Year 0 shows opening cash. Plan gaps include this balance and every year-end. The chart shows up to four stresses. The ledger covers every scenario.</p>{curves}</section>
 <section><h2>Candidate issue plans</h2><p>Required stresses determine the screen. The all-scenario gap also includes optional severe stresses.</p><table><tr><th>Amount</th><th>Years</th><th>Decision status</th><th>Required-stress gap</th><th>All-scenario gap</th></tr>{rows}</table></section>
 <section><h2>Disclosed peer terms</h2><p>Coupon context only. Structure, dates, rating and currency exclusions appear in peer_audit.json.</p><table><tr><th>Issuer</th><th>Currency</th><th>Amount</th><th>Coupon</th><th>Maturity</th></tr>{peer_rows}</table></section>
 <section><h2>Evidence and assumptions</h2><p><a href="decision_report.md">Full decision report</a> | <a href="peer_audit.json">Peer selection audit</a> | <a href="annual_cashflows.csv">Annual cash flows</a> | <a href="sensitivity.csv">Sensitivity grid</a> | <a href="results.json">Full results</a></p><p>{html.escape(result['scope'])}</p></section></main></html>'''

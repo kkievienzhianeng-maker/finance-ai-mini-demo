@@ -12,7 +12,13 @@
 - `company.rating`: null if unknown; otherwise agency, grade, global/national scale, ISO `as_of`, `source_url` and `confirmed: true`. Do not enter a desired or inferred rating as an actual rating.
 - `plan`: requested amount/tenor, candidate amounts/tenors/rates, minimum new funding, fee fraction and whole facilities to refinance.
 - `limits`: confirmed leverage/interest-cover limits and minimum cash. They are company policy or confirmed simplified covenants, not agency rating boundaries.
-- `stress_scenarios`: separately explicit EBITDA decline, CFADS decline and pre-issuance rate shock; `required` selects the screening policy.
+- `stress_scenarios` specifies EBITDA decline, CFADS decline and the pre-issuance rate shock. Supply distinct nonempty text IDs, an unshocked baseline and at least one required scenario.
+
+## Reading the screen
+
+The initial cash balance is year 0. Annual `external_cash_needed` measures the year-end shortfall against the minimum cash balance. The scenario peak and the plan-level gaps also include any initial shortfall. These are peak funding gaps, never sums of carry-forward deficits.
+
+The funding and stress screen tests the declared planning coupons. Where a comparable range is available, the upper end must also pass for the plan to receive a rank. A failed upper-end test gives `fails_reference_high_end`. A grid pass with no eligible range gives `pricing_evidence_pending`. The latter can appear as a planning alternative without a market-supported price.
 
 ## Public catalog
 

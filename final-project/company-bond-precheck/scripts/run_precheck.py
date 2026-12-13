@@ -2,6 +2,7 @@
 import argparse
 import copy
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -44,7 +45,7 @@ def run(config, workspace, peers, offline=False, source_ids=None):
     case.mkdir(parents=True, exist_ok=False)
     input_path = case / 'input.json'
     input_path.write_text(json.dumps(config, indent=2, ensure_ascii=True, allow_nan=False), encoding='utf-8')
-    evidence = {'skill_version': '2.1.0', 'created_at_utc': datetime.now(timezone.utc).isoformat(),
+    evidence = {'skill_version': '2.1.1', 'created_at_utc': datetime.now(timezone.utc).isoformat(),
                 'case_directory': str(case), 'input': str(input_path),
                 'evidence_mode': 'reviewed_snapshot_only' if offline else 'official_retrieval',
                 'commands': [], 'status': 'running'}
@@ -56,7 +57,8 @@ def run(config, workspace, peers, offline=False, source_ids=None):
         log = case / (stage + '.log')
         with log.open('w', encoding='utf-8') as stream:
             completed = subprocess.run([sys.executable, *map(str, arguments)], cwd=ROOT,
-                                       stdout=stream, stderr=subprocess.STDOUT, check=False)
+                                       stdout=stream, stderr=subprocess.STDOUT, check=False,
+                                       env={**os.environ, 'PYTHONIOENCODING': 'utf-8'})
         evidence['commands'].append({'stage': stage, 'argv': [sys.executable, *map(str, arguments)],
                                      'exit_code': completed.returncode, 'log': str(log)})
         save()

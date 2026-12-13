@@ -1,0 +1,50 @@
+test_failed_reference_high_end_excludes_grid_passing_candidate (test_boundaries.BoundaryTests.test_failed_reference_high_end_excludes_grid_passing_candidate) ... ok
+test_fixed_loan_name_cannot_change_cash_flows (test_boundaries.BoundaryTests.test_fixed_loan_name_cannot_change_cash_flows) ... ok
+test_higher_funding_need_changes_preferred_plan (test_boundaries.BoundaryTests.test_higher_funding_need_changes_preferred_plan) ... ok
+test_incorrect_rank_and_gap_fail_independent_audit (test_boundaries.BoundaryTests.test_incorrect_rank_and_gap_fail_independent_audit) ... ok
+test_numeric_scenario_names_round_trip_as_text (test_boundaries.BoundaryTests.test_numeric_scenario_names_round_trip_as_text) ... ok
+test_opening_cash_shortfall_is_separate_from_year_end_gaps (test_boundaries.BoundaryTests.test_opening_cash_shortfall_is_separate_from_year_end_gaps) ... ok
+test_optional_only_stresses_are_rejected (test_boundaries.BoundaryTests.test_optional_only_stresses_are_rejected) ... ok
+test_higher_preissue_rate_never_improves_cash (test_issuance.FinanceTests.test_higher_preissue_rate_never_improves_cash) ... ok
+test_inclusive_cash_boundary (test_issuance.FinanceTests.test_inclusive_cash_boundary) ... ok
+test_interest_pass_can_hide_maturity_failure (test_issuance.FinanceTests.test_interest_pass_can_hide_maturity_failure) ... ok
+test_invalid_inputs_are_rejected (test_issuance.FinanceTests.test_invalid_inputs_are_rejected) ... ok
+test_later_existing_maturity_is_not_truncated (test_issuance.FinanceTests.test_later_existing_maturity_is_not_truncated) ... ok
+test_missing_funding_need_does_not_optimize_to_zero (test_issuance.FinanceTests.test_missing_funding_need_does_not_optimize_to_zero) ... ok
+test_one_year_hand_answer (test_issuance.FinanceTests.test_one_year_hand_answer) ... ok
+test_rate_shock_preserves_fixed_existing_coupon (test_issuance.FinanceTests.test_rate_shock_preserves_fixed_existing_coupon) ... ok
+test_refinancing_retires_old_principal_and_interest (test_issuance.FinanceTests.test_refinancing_retires_old_principal_and_interest) ... ok
+test_full_run_independent_decimal_audit_and_tamper_detection (test_issuance.OutputTests.test_full_run_independent_decimal_audit_and_tamper_detection) ... ok
+test_nonempty_output_is_preserved (test_issuance.OutputTests.test_nonempty_output_is_preserved) ... ok
+test_duplicate_group_is_not_independent_evidence (test_issuance.PeerTests.test_duplicate_group_is_not_independent_evidence) ... ok
+test_global_and_national_rating_scales_not_mixed (test_issuance.PeerTests.test_global_and_national_rating_scales_not_mixed) ... ok
+test_missing_and_stale_rating_stop_pricing (test_issuance.PeerTests.test_missing_and_stale_rating_stop_pricing) ... ok
+test_nonofficial_or_local_urls_are_rejected (test_issuance.PeerTests.test_nonofficial_or_local_urls_are_rejected) ... ok
+test_real_catalog_has_no_fabricated_live_yields (test_issuance.PeerTests.test_real_catalog_has_no_fabricated_live_yields) ... ok
+test_reference_evidence_reaches_conditional_decision (test_issuance.PeerTests.test_reference_evidence_reaches_conditional_decision) ... ok
+test_sec_and_hkex_only_catalog (test_issuance.PeerTests.test_sec_and_hkex_only_catalog) ... ok
+test_sec_json_candidates_preserve_filing_fields (test_issuance.PeerTests.test_sec_json_candidates_preserve_filing_fields) ... ok
+test_stale_future_currency_callable_and_stepup_rejected (test_issuance.PeerTests.test_stale_future_currency_callable_and_stepup_rejected) ... ok
+test_synthetic_records_cannot_enter_public_database (test_issuance.PeerTests.test_synthetic_records_cannot_enter_public_database) ... ok
+test_unavailable_disclosures_are_not_used (test_issuance.PeerTests.test_unavailable_disclosures_are_not_used) ... ok
+test_yield_range_uses_yield_not_coupon (test_issuance.PeerTests.test_yield_range_uses_yield_not_coupon) ... ok
+test_changed_or_failed_retrieval_stops_before_analysis (test_launcher.LauncherTests.test_changed_or_failed_retrieval_stops_before_analysis) ... ok
+test_invalid_override_is_rejected_before_writes (test_launcher.LauncherTests.test_invalid_override_is_rejected_before_writes) ... ok
+test_offline_execution_verifies_and_never_overwrites (test_launcher.LauncherTests.test_offline_execution_verifies_and_never_overwrites) ... ok
+test_overrides_preserve_original_and_include_requested_grid (test_launcher.LauncherTests.test_overrides_preserve_original_and_include_requested_grid) ... ok
+test_unconfirmed_real_company_is_not_runnable (test_launcher.LauncherTests.test_unconfirmed_real_company_is_not_runnable) ... ok
+test_comparisons_keep_required_and_all_stresses_separate (test_summary.SummaryTests.test_comparisons_keep_required_and_all_stresses_separate) ... ok
+test_coupon_context_and_gap_stay_on_the_same_row (test_summary.SummaryTests.test_coupon_context_and_gap_stay_on_the_same_row) ... ok
+test_failed_calculation_check_blocks_summary_generation (test_summary.SummaryTests.test_failed_calculation_check_blocks_summary_generation) ... ok
+test_false_verification_counts_are_detected (test_summary.SummaryTests.test_false_verification_counts_are_detected) ... ok
+test_hiding_passing_same_amount_alternative_is_detected (test_summary.SummaryTests.test_hiding_passing_same_amount_alternative_is_detected) ... ok
+test_mixed_cash_and_gap_is_detected_even_if_prose_is_regenerated (test_summary.SummaryTests.test_mixed_cash_and_gap_is_detected_even_if_prose_is_regenerated) ... ok
+test_no_overwrite_and_missing_artifacts_fail_closed (test_summary.SummaryTests.test_no_overwrite_and_missing_artifacts_fail_closed) ... ok
+test_prose_only_change_is_detected (test_summary.SummaryTests.test_prose_only_change_is_detected) ... ok
+test_public_peer_and_synthetic_borrower_provenance_are_distinct (test_summary.SummaryTests.test_public_peer_and_synthetic_borrower_provenance_are_distinct) ... ok
+test_source_or_csv_changes_invalidate_the_summary (test_summary.SummaryTests.test_source_or_csv_changes_invalidate_the_summary) ... ok
+
+----------------------------------------------------------------------
+Ran 45 tests in 20.359s
+
+OK

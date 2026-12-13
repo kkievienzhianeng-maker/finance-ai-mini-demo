@@ -12,7 +12,7 @@ from pathlib import Path
 from disclosures import read_json, write_json, validate_catalog
 from verify_extension import audit
 
-SUMMARY_VERSION = '2.1.0'
+SUMMARY_VERSION = '2.1.1'
 PLAN_FIELDS = ('amount', 'tenor', 'status', 'passes_required_assumption_grid',
                'worst_required_cash_gap', 'worst_cash_gap',
                'estimated_lifetime_coupon_at_grid_max', 'issue_fee', 'screening_rank')
@@ -23,6 +23,8 @@ def csv_records(path):
         records = list(csv.DictReader(stream))
     for row in records:
         for key, value in list(row.items()):
+            if key == 'scenario':
+                continue  # Numeric-looking IDs still refer to named scenarios.
             if value == '':
                 row[key] = None
             elif value in ('True', 'False'):
@@ -60,18 +62,33 @@ def project(config, decisions, rows):
     # always travels with the value; a zero gap is not called a binding failure.
     worst_required = max(required, key=lambda r: r['external_cash_needed']) if required else None
     worst_all = max(selected, key=lambda r: r['external_cash_needed'])
+
+    def worst_checkpoint(row):
+        if row is None:
+            return None
+        # The opening balance predates every pricing and operating scenario.
+        initial = config['company']['cash']
+        floor = config['limits']['minimum_cash']
+        if floor - initial > row['external_cash_needed']:
+            return {'year': 0, 'opening_cash': initial, 'cash_floor': floor,
+                    'cash_gap': floor - initial, 'scenario': None,
+                    'assumed_coupon': None, 'effective_coupon': None,
+                    'closing_cash': None, 'principal_due': None}
+        return checkpoint(row, config)
+
     maturity_peak = max(selected, key=lambda r: r['principal_due'])
     peak_year = maturity_peak['year']
     requested = next(d for d in decisions if d['amount'] == amount and d['tenor'] == tenor)
-    passing = sorted((d for d in decisions if d['passes_required_assumption_grid']),
-                     key=lambda d: d['screening_rank'])
+    passing = [d for d in decisions if d['passes_required_assumption_grid']]
+    ranked = sorted((d for d in passing if d.get('screening_rank') is not None),
+                    key=lambda d: d['screening_rank'])
     return {
         'requested_plan': plan_record(requested),
-        'preferred_plan': plan_record(passing[0]) if passing else None,
+        'preferred_plan': plan_record(ranked[0]) if ranked else None,
         'tested_passing_plans': [plan_record(d) for d in passing],
         'comparison': [plan_record(d) for d in decisions],
-        'worst_required_cash_checkpoint': checkpoint(worst_required, config) if worst_required else None,
-        'worst_all_cash_checkpoint': checkpoint(worst_all, config),
+        'worst_required_cash_checkpoint': worst_checkpoint(worst_required),
+        'worst_all_cash_checkpoint': worst_checkpoint(worst_all),
         'peak_principal_year': peak_year,
         'peak_principal_due': maturity_peak['principal_due'],
         'requested_cash_checkpoints': [checkpoint(r, config) for r in selected if r['year'] == peak_year],
@@ -154,6 +171,10 @@ def render(summary):
         if row is None:
             lines += [label + ': no required scenario was provided; do not interpret this as passing.', '']
             continue
+        if row['year'] == 0:
+            lines += [f"{label}: year 0, before any scenario. Opening cash {number(row['opening_cash'])}, "
+                      f"cash floor {number(row['cash_floor'])}, cash gap {number(row['cash_gap'])}.", '']
+            continue
         lines += [f"{label}: year {row['year']:g}, scenario `{clean(row['scenario'])}`, "
                   f"assumed coupon {100*row['assumed_coupon']:.2f}% "
                   f"(effective after pricing shock {100*row['effective_coupon']:.2f}%). "
@@ -178,12 +199,20 @@ def render(summary):
                   'This is a ranking under the stated rule, not the only feasible plan or a global optimum.',
                   'The engine first prefers sufficiently evidenced conditional candidates; it then orders by smallest '
                   'qualifying issue amount and undiscounted lifetime assumed coupon plus fee.',
-                  'Tested plans passing the required grid: ' + '; '.join(plan_label(p) for p in summary['tested_passing_plans']) + '.',
                   f"First-ranked plan's lifetime coupon at the maximum UNSHOCKED planning rate: "
                   f"{number(preferred['estimated_lifetime_coupon_at_grid_max'])}; issue fee {number(preferred['issue_fee'])}. "
                   'These are not current market financing quotes.']
-    else:
+    elif not summary['tested_passing_plans']:
         lines += ['', 'No tested plan passes the required grid. Do not infer an untested feasible alternative.']
+    else:
+        lines += ['', 'No plan passing the planning grid clears the additional reference-rate test.']
+    if summary['tested_passing_plans']:
+        lines += ['', 'Plans passing the required planning grid: ' +
+                  ', '.join(plan_label(p) for p in summary['tested_passing_plans']) + '.']
+        rejected = [p for p in summary['tested_passing_plans'] if p['status'] == 'fails_reference_high_end']
+        if rejected:
+            lines.append('Excluded from ranking after a failed upper reference-rate test: ' +
+                         ', '.join(plan_label(p) for p in rejected) + '.')
     lines += ['', 'Required-stress passage does not imply passage of optional severe stress. '
               'Leverage and interest cover are financial indicators, not formal credit ratings; '
               'interest affordability does not prove principal repayment capacity.', '',

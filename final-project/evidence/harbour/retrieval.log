@@ -1,0 +1,24 @@
+{
+  "retrieved_at_utc": "2026-12-12T16:09:11.543724+00:00",
+  "sources": [
+    {
+      "source_id": "hke_2026",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0113/2026011300137.pdf",
+      "final_url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0113/2026011300137.pdf",
+      "sha256": "26dcafa7c9b4b62362b28a29d94b9317c842db268eb165c2bf4748ee17957d97",
+      "local_file": "hke_2026-26dcafa7c9b4.pdf",
+      "matches_reviewed_snapshot": true,
+      "downloaded": true
+    },
+    {
+      "source_id": "duke_sec_facts",
+      "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326160.json",
+      "final_url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326160.json",
+      "sha256": "d4ba5f503c8ca958712e56729c5ef5620fe84e189f6bd3eec97d16e1659c28b5",
+      "local_file": "duke_sec_facts-d4ba5f503c8c.json",
+      "matches_reviewed_snapshot": true,
+      "downloaded": true
+    }
+  ],
+  "notice": "Changed hashes require re-review. Extraction candidates are not approved data."
+}

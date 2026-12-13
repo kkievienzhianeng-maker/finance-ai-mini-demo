@@ -1,0 +1,18 @@
+{
+  "scripts/cfo_summary.py": "78d3dfb730c84260a8f4c05708457b2a0788428ad449d4ba5cf10843eda982cd",
+  "scripts/check_english.py": "14484ad907e4ba22bf7133999bc61cf70868413f2a3c0fc73e81397e61de4bd6",
+  "scripts/disclosures.py": "c356ecda2e57f987ef61ab841db26be0feb1f8c2a5c6c930f96775ffe0ee28bc",
+  "scripts/issuance_research.py": "49376acf9ca6ea8fd382bb5f29eb445b1ab266439b458abfc679dd2906c941d1",
+  "scripts/run_precheck.py": "9d31d40b07def000a0392716c22ad51ba1f4d5a393f16581e2f4b07899979293",
+  "scripts/update_observations.py": "9d3ea69089cb4c9afb1ab98bf8707e428165e271c161213c74d26c82d6b713e1",
+  "scripts/verify_extension.py": "f137672747600996d2ff19afe5f5809bba01c7849109a6860d4baa204e3dcbbf",
+  "tests/test_boundaries.py": "48d822670f3c63b54797cc4a2388cce92560f2cfb7572b67858022298042eeb9",
+  "tests/test_issuance.py": "a132cebf8f5484f2e5f1c7f942129c371e38ac9ba7539283115d52c3cc87a47d",
+  "tests/test_launcher.py": "839d4433f18e32b5337c0aa517b3814a5867c7eb45d508239c8c66cbc751586e",
+  "tests/test_summary.py": "d681e7bfc9bab8013380413d570e1cc2caf85b7aa2f5bce62c8c3e915361ac14",
+  "examples/company_intake_template.json": "2413c2549026d7c33ec8b0d57bba2ef30c1b3ba9925a42469f41b5fa13b7b61d",
+  "examples/harbour_utilities.json": "d41b6d4abe968de4ac2d77520968a4d8ce0cc6f4b8374fb732ac75017b38f903",
+  "examples/utility_fresh.json": "5c5a6a34ba8b611b7b2f7c283a82a6ef206cb5bf04cb25c0bd6f5cbe85ae757e",
+  "examples/utility_main.json": "ddce55abc1b9b2254b87da202d9c773dd0a3d1d4ca0fe801d73de4a022d82ea9",
+  "data/public_peers.json": "bf76b65fd1cf4cf66e242c09fa17be2bcb86019114f24c2e7d87928b21c56a8c"
+}

@@ -1,0 +1,78 @@
+{
+  "skill_version": "2.1.1",
+  "created_at_utc": "2026-12-13T12:44:53.553812+00:00",
+  "case_directory": "<CASE>",
+  "input": "<CASE>\\input.json",
+  "evidence_mode": "official_retrieval",
+  "commands": [
+    {
+      "stage": "retrieval",
+      "argv": [
+        "python",
+        "<SKILL_ROOT>\\scripts\\disclosures.py",
+        "collect",
+        "--catalog",
+        "<SKILL_ROOT>\\data\\public_peers.json",
+        "--output",
+        "<CASE>\\sources",
+        "--source-id",
+        "hke_2026",
+        "--source-id",
+        "duke_sec_facts"
+      ],
+      "exit_code": 0,
+      "log": "<CASE>\\retrieval.log"
+    },
+    {
+      "stage": "analysis",
+      "argv": [
+        "python",
+        "<SKILL_ROOT>\\scripts\\issuance_research.py",
+        "--input",
+        "<CASE>\\input.json",
+        "--peers",
+        "<SKILL_ROOT>\\data\\public_peers.json",
+        "--output",
+        "<CASE>\\analysis"
+      ],
+      "exit_code": 0,
+      "log": "<CASE>\\analysis.log"
+    },
+    {
+      "stage": "verification",
+      "argv": [
+        "python",
+        "<SKILL_ROOT>\\scripts\\verify_extension.py",
+        "--run",
+        "<CASE>\\analysis"
+      ],
+      "exit_code": 0,
+      "log": "<CASE>\\verification.log"
+    },
+    {
+      "stage": "summary",
+      "argv": [
+        "python",
+        "<SKILL_ROOT>\\scripts\\cfo_summary.py",
+        "generate",
+        "--run",
+        "<CASE>\\analysis"
+      ],
+      "exit_code": 0,
+      "log": "<CASE>\\summary.log"
+    },
+    {
+      "stage": "summary_verification",
+      "argv": [
+        "python",
+        "<SKILL_ROOT>\\scripts\\cfo_summary.py",
+        "verify",
+        "--run",
+        "<CASE>\\analysis"
+      ],
+      "exit_code": 0,
+      "log": "<CASE>\\summary_verification.log"
+    }
+  ],
+  "status": "verified"
+}

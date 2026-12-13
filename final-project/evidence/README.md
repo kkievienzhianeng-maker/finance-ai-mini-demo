@@ -1,6 +1,6 @@
 # Execution and evaluation evidence
 
-These three compact records document actual executions and a correction. Personal paths were replaced with project-relative commands. The financial inputs, result tables and verifier receipts are saved outputs.
+Records 01 and 03 document two v2.1.0 runs. Record 02 explains a correction to the main case. The [release checks](release/README.md) document the v2.1.1 command-line reruns separately.
 
 | Record | Environment and version | Outcome |
 |---|---|---|
@@ -10,4 +10,4 @@ These three compact records document actual executions and a correction. Persona
 
 Record 01 includes [a screenshot of both checks](harbour/workswarm-checks.png) and [a screenshot of the three delivered files](harbour/workswarm-delivery.png). Both are cropped to the task pane. Record 03 uses the local setup route. Record 02 explains the prior error and how the generated summary addresses it.
 
-Selected outputs include the original analytical tables, dashboards, decision reports and verifier receipts. The copied execution logs replace personal absolute paths with placeholders. To recreate the full run directory and check its manifest, use the README commands.
+The historical case folders contain selected outputs, both verifier receipts and the five logs named in each execution record. Personal paths use placeholders. Each case folder corresponds to `<CASE>` with selected analysis files and the source receipt at the top level. The original execution directory also held temporary downloads and a generated database. Run the README commands in a new workspace to recreate a full run and obtain its own manifest. A new run has a different timestamp and may use updated source bytes.

@@ -2,7 +2,7 @@
 name: company-bond-precheck
 description: Guide a company CFO or treasury team through a fixed-rate bond issuance or refinancing assessment. Collect missing inputs conversationally, retrieve SEC/HKEX disclosures, run annual cash-flow and covenant stress tests, compare tested amounts and maturities, and deliver scenario-bound CFO summaries checked against saved evidence. Use for issuer financing prechecks, not trading or formal credit ratings.
 metadata:
-  version: "2.1.0"
+  version: "2.1.1"
 ---
 
 # Company bond precheck
@@ -50,4 +50,6 @@ When explaining results, keep assumed coupon distinct from the effective coupon 
 - The engine models annual checkpoints, fixed-rate senior unsecured bullet bonds, whole-facility refinancing and immediate spending of remaining net proceeds. It assumes no automatic refinancing or intrayear liquidity. Explain unsupported requests rather than forcing them into this model.
 - Preserve existing inputs, code and previous runs. Never install packages, change credentials, publish, or run Git writes as part of an ordinary assessment. Do not put private company inputs into public searches.
 
-Version 2.1.0 adds deterministic, scenario-bound CFO summaries and a fail-closed artifact consistency check. This does not certify arbitrary free-form chat or real-world feasibility. Do not invoke legacy `company_workflow.py`, `verify_workflow.py` or `bond_pricing.py` from earlier installations or other project folders.
+Version 2.1.1 includes any initial cash shortfall at year 0. Annual ledger gaps still refer to year-end balances. Existing facility names never affect interest. A plan marked `fails_reference_high_end` passes the planning grid but fails the additional upper reference-rate test and cannot be ranked. Keep that outcome separate from missing market evidence. At least one required scenario is necessary.
+
+The summary verifier checks generated files. It cannot certify free-form chat or real-world feasibility. Do not invoke legacy `company_workflow.py`, `verify_workflow.py` or `bond_pricing.py` from earlier installations or other project folders.

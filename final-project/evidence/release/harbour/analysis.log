@@ -1,0 +1,19 @@
+{
+  "case_id": "synthetic_harbour_utilities",
+  "pricing_status": "insufficient_evidence",
+  "preferred_screening_candidate": {
+    "amount": 160,
+    "tenor": 5,
+    "status": "pricing_evidence_pending",
+    "passes_required_assumption_grid": true,
+    "passes_reference_high_end": null,
+    "requested": false,
+    "worst_required_cash_gap": 0,
+    "worst_cash_gap": 43.00000000000003,
+    "historical_yield_reference": null,
+    "estimated_lifetime_coupon_at_grid_max": 52.0,
+    "issue_fee": 1.6,
+    "screening_rank": 1
+  },
+  "output": "<CASE>\\analysis"
+}
