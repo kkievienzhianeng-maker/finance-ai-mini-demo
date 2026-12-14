@@ -13,6 +13,8 @@ A screening candidate is conditional on the stated financial inputs and scenario
 
 Required stresses determine the screen. Optional severe stresses are still reported and can show substantial cash shortfalls even for a conditionally passing plan.
 
+Plan gaps include opening cash and all annual closing balances. An available reference rate adds a separate upper-bound test. A failed reference test excludes the plan from ranking even if it passes the planning grid.
+
 ## Financial assumptions and use of proceeds
 
 Minimum net new funding: 70; fee: 1.00%; full facilities retired: loan_2027.

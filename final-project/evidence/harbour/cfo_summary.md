@@ -47,8 +47,9 @@ Worst cash checkpoint across all tested stresses: year 4, scenario `severe`, ass
 First-ranked tested screening candidate: **160 million / 5 years**, pricing_evidence_pending.
 This is a ranking under the stated rule, not the only feasible plan or a global optimum.
 The engine first prefers sufficiently evidenced conditional candidates; it then orders by smallest qualifying issue amount and undiscounted lifetime assumed coupon plus fee.
-Tested plans passing the required grid: 160 million / 5 years; 160 million / 7 years; 180 million / 5 years; 180 million / 7 years.
 First-ranked plan's lifetime coupon at the maximum UNSHOCKED planning rate: 52.00; issue fee 1.60. These are not current market financing quotes.
+
+Plans passing the required planning grid: 160 million / 5 years, 160 million / 7 years, 180 million / 5 years, 180 million / 7 years.
 
 Required-stress passage does not imply passage of optional severe stress. Leverage and interest cover are financial indicators, not formal credit ratings; interest affordability does not prove principal repayment capacity.
 

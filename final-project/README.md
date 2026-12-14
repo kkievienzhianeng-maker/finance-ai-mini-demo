@@ -46,7 +46,9 @@ Harbour Utilities is synthetic. Its requested HKD 180m four-year plan has a wors
 
 ## Version and evidence
 
-The [original WorkSwarm evidence](evidence/01-harbour-workswarm.md) records Skill v2.1.0. A separate [v2.1.1 CLI check](evidence/release/README.md) repeats both borrowers with the submitted scripts. The checks cover issuer-defined debt IDs, opening cash shortfalls at year 0, exclusion after a failed upper reference-rate test and independent recalculation of the ranking. See [the regression tests](company-bond-precheck/tests/test_boundaries.py). This maintenance release leaves the supplied borrowers' financial results unchanged.
+On 14 December 2026, WorkSwarm ran the [Harbour assessment](evidence/01-harbour-workswarm.md) with the project-local Skill v2.1.1. Three screenshots show the request, financial result and verification receipts. [Separate command-line checks](evidence/release/README.md) cover both borrowers with the same version.
+
+The checks cover issuer-defined debt IDs, opening cash shortfalls at year 0, exclusion after a failed upper reference-rate test and independent recalculation of the ranking. See [the regression tests](company-bond-precheck/tests/test_boundaries.py). This maintenance release leaves the supplied borrowers' financial results unchanged.
 
 ## Scope and attribution
 

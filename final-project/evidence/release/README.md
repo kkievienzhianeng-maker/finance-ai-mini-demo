@@ -1,6 +1,6 @@
 # Release checks for Skill v2.1.1
 
-Both runs used the local Python 3.13.9 command line in new case folders on 13 December 2026. The [WorkSwarm screenshots](../01-harbour-workswarm.md) document the earlier v2.1.0 interaction. No new chat execution is claimed for the patch.
+Both runs used the local Python 3.13.9 command line in new case folders on 13 December 2026. The [WorkSwarm screenshots and receipts](../01-harbour-workswarm.md) document a separate Harbour run with Skill v2.1.1 on 14 December 2026.
 
 | Profile | Requested plan in HKD million | Required gap | Gap including severe | Scenarios / annual rows | Evidence |
 |---|---|---:|---:|---:|---|

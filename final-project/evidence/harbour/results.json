@@ -16635,6 +16635,6 @@
     "issue_fee": 1.6,
     "screening_rank": 1
   },
-  "ranking_rule": "Meet funding need and all required stresses at every tested rate; prefer candidates with sufficient reference evidence, then smallest amount, then lowest undiscounted lifetime coupon plus fee. Not an optimal capital structure.",
+  "ranking_rule": "Meet funding need and required stresses at all planning rates and the reference high end when available. Prefer supported candidates, then smaller issues and lower undiscounted lifetime coupon plus fee. This is a screening rule.",
   "scope": "Issuer decision support. No automatic credit rating, underwriting commitment, live quote, default probability, or legal covenant opinion. Annual timing only; no automatic refinancing or intrayear liquidity claim."
 }
