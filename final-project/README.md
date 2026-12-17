@@ -1,6 +1,6 @@
 # Company Bond Precheck
 
-**Zeng Yixiang | Finance with AI Agents | WorkSwarm Skill v2.1.1**
+**Zeng Yixiang | Finance with AI Agents | WorkSwarm Skill v2.1.2**
 
 This tool helps a CFO or treasury team screen a proposed fixed-rate senior unsecured bullet bond before speaking with an arranging bank. It compares issue sizes and maturities, highlights cash shortfalls and covenant pressure, and checks whether dated comparable disclosures support an indicative reference. The borrower decides which financing objective and limits to test.
 
@@ -45,6 +45,12 @@ Open `analysis/dashboard.html` and read `analysis/cfo_summary.md`. The summary b
 Harbour Utilities is synthetic. Its requested HKD 180m four-year plan has a worst required cash gap of HKD 53m. The HKD 160m five-year plan ranks first among passing candidates and has a HKD 43m gap under the optional severe grid. Synthetic Utility B uses a different debt schedule. Its proposed HKD 160m five-year plan has a worst required cash gap of HKD 119.38m. None of its tested plans passes. Pricing evidence is insufficient for both borrowers. See the [execution and evaluation index](evidence/README.md).
 
 ## Version and evidence
+
+Skill v2.1.2 uses the assessment date to filter peer financial facts and issuer ratings. Company Facts uses the original SEC filing date, and static disclosures use their publication date. The report labels the full source register as catalog provenance. The yield screen excludes bonds maturing on or before assessment and requires an exact maturity. `peer_audit.json` records both tenor measures in years using calendar days divided by 365.25. The tenor match uses the assessment-date measure.
+
+Reproduce the historical case with `python company-bond-precheck/scripts/run_precheck.py --profile harbour --as-of 2026-01-01 --offline --workspace demo-historical`. When running in WorkSwarm, use `--workswarm-version` with the application version shown in the installation or About screen to record it in the execution receipt.
+
+See the [v2.1.2 validation record](evidence/release/v2.1.2.md) for the regression tests and the two unchanged example results.
 
 On 14 December 2026, WorkSwarm ran the [Harbour assessment](evidence/01-harbour-workswarm.md) with the project-local Skill v2.1.1. Three screenshots show the request, financial result and verification receipts. [Separate command-line checks](evidence/release/README.md) cover both borrowers with the same version.
 

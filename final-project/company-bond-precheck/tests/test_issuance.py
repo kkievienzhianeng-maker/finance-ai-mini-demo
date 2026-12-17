@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 from disclosures import approved_url, build_database, read_json, validate_catalog
-from issuance_research import ROOT, compare_peers, execute, run_analysis, simulate, validate
+from issuance_research import ROOT, compare_peers, execute, make_report, run_analysis, simulate, validate
 from verify_extension import audit
 
 
@@ -118,6 +118,60 @@ class FinanceTests(unittest.TestCase):
 
 
 class PeerTests(unittest.TestCase):
+    def test_historical_report_uses_publication_and_original_filing_dates(self):
+        c = config()
+        c['as_of'] = '2026-01-01'
+        catalog = read_json(ROOT/'data/public_peers.json')
+        result = run_analysis(c, catalog)
+        profiles = {peer['id']: peer for peer in result['peer_profiles']}
+        self.assertTrue(any(peer['ratings'] for peer in profiles.values()))
+        self.assertTrue(any(peer['financial_observations'] for peer in profiles.values()))
+        self.assertTrue(all(row['available_on'] <= c['as_of'] for peer in profiles.values()
+                            for key in ('ratings', 'financial_observations') for row in peer[key]))
+        duke = next(peer for peer in profiles.values() if peer['name'] == 'Duke Energy Corporation')
+        self.assertFalse(duke['financial_observations'])
+        report = make_report(c, result, catalog)
+        peer_table = report.split('## Peer financial definitions and ratings')[1].split('## Candidate plans')[0]
+        self.assertNotIn('Duke Energy', peer_table)
+        self.assertNotIn('2026-06-30', peer_table)
+        self.assertNotIn('2026-05', peer_table)
+        c['as_of'] = '2026-02-26'
+        result = run_analysis(c, catalog)
+        duke = next(peer for peer in result['peer_profiles'] if peer['name'] == 'Duke Energy Corporation')
+        self.assertEqual({row['available_on'] for row in duke['financial_observations']}, {'2026-02-26'})
+
+    def test_recent_yield_cannot_keep_a_matured_bond_eligible(self):
+        c = rated_config()
+        catalog = fixture_catalog()
+        for maturity in ('2026-12-10', c['as_of']):
+            with self.subTest(maturity=maturity):
+                catalog['bonds'][0]['maturity'] = maturity
+                result = compare_peers(c, catalog, 5)
+                row = result['audit'][0]
+                self.assertIn('bond_matured_by_assessment_date', row['reasons'])
+                self.assertGreater(row['remaining_tenor_years_at_observation'], 0)
+                self.assertLessEqual(row['remaining_tenor_years_at_assessment'], 0)
+                self.assertIsNone(result['range'])
+
+    def test_tenor_screen_matches_assessment_date_not_observation_date(self):
+        c = rated_config()
+        c['peer_policy']['tenor_tolerance_years'] = .02
+        catalog = fixture_catalog()
+        result = compare_peers(c, catalog, 5)
+        row = result['audit'][0]
+        self.assertAlmostEqual(row['remaining_tenor_years_at_observation'], 5, places=2)
+        self.assertLess(row['remaining_tenor_years_at_assessment'], 4.98)
+        self.assertIn('tenor_mismatch_or_unknown', row['reasons'])
+        c['as_of'] = '2026-12-01'
+        self.assertEqual(compare_peers(c, catalog, 5)['range'], [.04, .06])
+
+    def test_year_only_maturity_is_kept_as_context_without_yield_eligibility(self):
+        catalog = fixture_catalog()
+        catalog['bonds'][0]['maturity'] = '2031'
+        result = compare_peers(rated_config(), catalog, 5)
+        self.assertIn('exact_maturity_required_for_tenor_screen', result['audit'][0]['reasons'])
+        self.assertEqual(result['historical_terms_context'][0]['maturity'], '2031')
+
     def test_real_catalog_has_no_fabricated_live_yields(self):
         c = config()
         catalog = read_json(ROOT/'data/public_peers.json')

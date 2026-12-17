@@ -10,6 +10,7 @@ import html
 import itertools
 import json
 import math
+from calendar import monthrange
 from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -181,6 +182,45 @@ def company_rating(config):
     return rating
 
 
+def exact_date(value):
+    try:
+        return date.fromisoformat(value) if isinstance(value, str) else None
+    except ValueError:
+        return None
+
+
+def peer_profiles_as_of(catalog, as_of):
+    """Use the original SEC filing date and the publication date of static disclosures."""
+    sources = {source['id']: source for source in catalog['sources']}
+    profiles = []
+    for issuer in catalog['issuers']:
+        profile = dict(issuer)
+        for field in ('financial_observations', 'ratings'):
+            profile[field] = []
+            for row in issuer.get(field, []):
+                source = sources[row['evidence']['source_id']]
+                publication = exact_date(source.get('published_on'))
+                filed = exact_date(row.get('filed'))
+                if source.get('source_type') == 'sec_companyfacts_json':
+                    available = filed
+                else:
+                    available = max(publication, filed or publication) if publication else None
+                if available is None or available > as_of:
+                    continue
+                if field == 'ratings':
+                    effective = exact_date(row.get('as_of'))
+                    if effective is None and row.get('date_precision') == 'month':
+                        month = exact_date(row['as_of'] + '-01')
+                        if month:
+                            effective = month.replace(day=monthrange(month.year, month.month)[1])
+                    if effective is None or effective > as_of:
+                        continue
+                    available = max(available, effective)
+                profile[field].append(dict(row, available_on=available.isoformat()))
+        profiles.append(profile)
+    return profiles
+
+
 def compare_peers(config, catalog, tenor):
     """Keep exclusions explicit; never substitute coupons for market yields."""
     as_of = date.fromisoformat(config['as_of'])
@@ -188,6 +228,7 @@ def compare_peers(config, catalog, tenor):
     target = config['plan']
     issuer_map = {i['id']: i for i in catalog['issuers']}
     source_map = {s['id']: s for s in catalog['sources']}
+    tenor_tolerance = config['peer_policy']['tenor_tolerance_years']
     eligible, audit, context = [], [], []
     for bond in catalog['bonds']:
         issuer = issuer_map[bond['issuer_id']]
@@ -202,25 +243,44 @@ def compare_peers(config, catalog, tenor):
             reasons.append('ordinary_call_or_unconfirmed_option')
         if bond.get('coupon_step_up') is not False:
             reasons.append('step_up_or_unconfirmed_coupon')
-        for ref in bond['evidence']:
-            if date.fromisoformat(source_map[ref['source_id']]['published_on']) > as_of:
-                reasons.append('disclosure_not_available_as_of_date')
+        disclosure_available = all(
+            date.fromisoformat(source_map[ref['source_id']]['published_on']) <= as_of
+            for ref in bond['evidence'])
+        if not disclosure_available:
+            reasons.append('disclosure_not_available_as_of_date')
+        maturity = exact_date(bond.get('maturity'))
+        assessment_years = (maturity - as_of).days / 365.25 if maturity else None
+        observation_years = None
+        if maturity and maturity <= as_of:
+            reasons.append('bond_matured_by_assessment_date')
         if target_rating is None:
             reasons.append('borrower_rating_missing_unconfirmed_or_stale')
         observed = bond.get('market_observation')
         if observed is None:
             reasons.append('no_yield_or_indicative_coupon_observation')
         else:
-            age = (as_of - date.fromisoformat(observed['as_of'])).days
+            observation_date = date.fromisoformat(observed['as_of'])
+            age = (as_of - observation_date).days
             if age < 0 or age > config['peer_policy']['max_observation_age_days']:
                 reasons.append('future_or_stale_market_observation')
             if observed['kind'] not in ('issue_yield', 'secondary_ytm', 'indicative_new_issue_coupon'):
                 reasons.append('coupon_is_not_a_market_yield')
             if observed['kind'] != config['peer_policy'].get('market_observation_kind', 'secondary_ytm'):
                 reasons.append('different_observation_kind_do_not_pool')
-            reference_tenor = observed.get('tenor_years')
-            if reference_tenor is None or abs(reference_tenor - tenor) > config['peer_policy']['tenor_tolerance_years']:
-                reasons.append('tenor_mismatch_or_unknown')
+            if maturity is None:
+                reasons.append('exact_maturity_required_for_tenor_screen')
+            else:
+                observation_years = (maturity - observation_date).days / 365.25
+                if maturity <= observation_date:
+                    reasons.append('observation_on_or_after_maturity')
+                if abs(assessment_years - tenor) > tenor_tolerance:
+                    reasons.append('tenor_mismatch_or_unknown')
+                try:
+                    reported_tenor = number(observed.get('tenor_years'), 'tenor_years', 0)
+                    if abs(reported_tenor - observation_years) > tenor_tolerance:
+                        reasons.append('reported_tenor_conflicts_with_observation_date')
+                except ValueError:
+                    reasons.append('reported_tenor_missing_or_invalid')
             if observed.get('reviewed') is not True or not observed.get('source_url'):
                 reasons.append('market_observation_unreviewed')
             source = source_map.get(observed.get('source_id'))
@@ -235,16 +295,21 @@ def compare_peers(config, catalog, tenor):
             rating = observed.get('rating_at_observation')
             if not rating or target_rating is None or any(rating.get(k) != target_rating.get(k) for k in ('agency', 'grade', 'scale')):
                 reasons.append('rating_quality_mismatch_or_unconfirmed')
+        tenors = {'remaining_tenor_years_at_observation': observation_years,
+                  'remaining_tenor_years_at_assessment': assessment_years}
         audit.append({'bond_id': bond['id'], 'issuer': issuer['name'], 'group_id': issuer['group_id'],
-                      'eligible': not reasons, 'reasons': sorted(set(reasons)), 'evidence': bond['evidence']})
-        context.append({'bond_id': bond['id'], 'issuer': issuer['name'], 'currency': bond['currency'],
-                        'amount_million': bond['amount_million'], 'coupon': bond.get('coupon'),
-                        'maturity': bond.get('maturity'), 'historical_only': True,
-                        'evidence': bond['evidence']})
+                      'eligible': not reasons, 'reasons': sorted(set(reasons)),
+                      'observation_date': observed['as_of'] if observed else None,
+                      'assessment_date': config['as_of'], **tenors, 'evidence': bond['evidence']})
+        if disclosure_available:
+            context.append({'bond_id': bond['id'], 'issuer': issuer['name'], 'currency': bond['currency'],
+                            'amount_million': bond['amount_million'], 'coupon': bond.get('coupon'),
+                            'maturity': bond.get('maturity'), 'historical_only': True,
+                            'evidence': bond['evidence']})
         if not reasons:
             eligible.append({'bond_id': bond['id'], 'group_id': issuer['group_id'],
                              'rate': observed['rate'], 'kind': observed['kind'], 'as_of': observed['as_of'],
-                             'source_url': observed['source_url']})
+                             'source_url': observed['source_url'], **tenors})
     # One group may have many bonds; it must not dominate the sample count.
     groups = {}
     for row in eligible:
@@ -298,7 +363,8 @@ def run_analysis(config, catalog):
     return {'case_id': config['case_id'], 'as_of': config['as_of'], 'currency': config['currency'],
             'unit': config['unit'], 'borrower_data_type': config['data_type'],
             'pricing_status': 'indicative_reference_only' if any(c['range'] for c in comparisons) else 'insufficient_evidence',
-            'peer_comparisons': comparisons, 'peer_profiles': catalog['issuers'], 'scenario_runs': runs, 'decisions': decisions,
+            'peer_comparisons': comparisons, 'peer_profiles': peer_profiles_as_of(catalog, date.fromisoformat(config['as_of'])),
+            'scenario_runs': runs, 'decisions': decisions,
             'preferred_screening_candidate': passing[0] if passing else None,
             'ranking_rule': 'Meet funding need and required stresses at all planning rates and the reference high end when available. Prefer supported candidates, then smaller issues and lower undiscounted lifetime coupon plus fee. This is a screening rule.',
             'scope': 'Issuer decision support. No automatic credit rating, underwriting commitment, live quote, default probability, or legal covenant opinion. Annual timing only; no automatic refinancing or intrayear liquidity claim.'}
@@ -342,16 +408,18 @@ def make_report(config, result, catalog):
         band = 'not available' if not c['range'] else ' to '.join(pct(x) for x in c['range'])
         lines.append(f"| {c['tenor']} | {c['independent_groups']} | {band} | {c['status']} |")
     lines += ['', 'The reference range is min/max of group mean observed yields or indicative coupons. It is not a statistical confidence interval. At-par coupon approximation is used for cash planning; issue discount, hedging, underwriting and tax effects require separate modelling.',
+              'Yield eligibility requires an exact maturity after the assessment date. The tenor match uses remaining years at assessment. The bond audit shows the observation-date and assessment-date tenors separately, using calendar days divided by 365.25.',
               'Historical coupons and issue spreads are retained as context only. They are never relabelled as current yields. See peer_audit.json for every inclusion/exclusion.', '',
               '## Peer financial definitions and ratings', '',
-              '| Entity | Platform | Reported metric or rating | Value and currency | Period / definition |', '|---|---|---|---|---|']
-    for peer in catalog['issuers']:
+              '| Entity | Platform | Reported metric or rating | Value and currency | Period / definition | Available on |',
+              '|---|---|---|---|---|---|']
+    for peer in result['peer_profiles']:
         for obs in peer['financial_observations']:
             platform = platforms.get(obs['evidence']['source_id'], 'unlabelled')
-            lines.append(f"| {peer['name']} | {platform} | {obs['metric']} | {obs['value']} {obs.get('currency', '')} {obs['unit']} | {obs['period']}; {obs['entity']}; {obs['definition']} |")
+            lines.append(f"| {peer['name']} | {platform} | {obs['metric']} | {obs['value']} {obs.get('currency', '')} {obs['unit']} | {obs['period']}; {obs['entity']}; {obs['definition']} | {obs['available_on']} |")
         for rating in peer['ratings']:
             platform = platforms.get(rating['evidence']['source_id'], 'unlabelled')
-            lines.append(f"| {peer['name']} | {platform} | {rating['agency']} issuer/guarantor rating | {rating['grade']} ({rating['scale']}) | {rating['as_of']}; historical issuer report, not a current rating feed |")
+            lines.append(f"| {peer['name']} | {platform} | {rating['agency']} issuer/guarantor rating | {rating['grade']} ({rating['scale']}) | {rating['as_of']}; historical issuer report, not a current rating feed | {rating['available_on']} |")
     lines += ['', 'Missing covenant EBITDA or like-for-like interest coverage remains unknown. No cross-entity leverage or coverage ranking is computed from incompatible metrics.', '',
               '## Candidate plans', '', '| Amount | Years | Funding/stress screen | Required-stress cash gap | All-scenario cash gap | Status |', '|---:|---:|---|---:|---:|---|']
     for d in result['decisions']:
@@ -366,7 +434,8 @@ def make_report(config, result, catalog):
               '3. Review peer_audit.json, reconcile financial definitions, and rerun with the reviewed inputs.',
               '4. Check the debt maturity calendar, year-by-year cash floor and the largest funding gap. No future refinancing is assumed.',
               '5. Have treasury, legal and the arranging bank review terms, intrayear liquidity, covenants, fees, tax and execution.', '',
-              '## Source register', '']
+              '## Source catalog provenance', '',
+              'The full catalog below is retained for audit. The financial and rating table above includes only evidence available on the assessment date.', '']
     for s in catalog['sources']:
         date_label = 'snapshot captured' if s.get('source_type') == 'sec_companyfacts_json' else 'published'
         lines.append(f"- {s['id']}: [{s['title']}]({s['url']}); {date_label} {s['published_on']}; SHA-256 {s['sha256']}.")
